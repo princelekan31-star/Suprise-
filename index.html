@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urgent Notification</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fdf0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #4a4a4a;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+            border-top: 8px solid #ff758f;
+        }
+        .step { display: none; }
+        .active { display: block; }
+        
+        button {
+            background: #ff758f;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            width: 100%;
+        }
+        h2 { color: #ff4d6d; }
+        .debt-box {
+            background: #fff5f6;
+            border: 1px dashed #ff4d6d;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="step1" class="step active">
+        <h2>⚠️ Alert!</h2>
+        <p>Our records show an outstanding balance on your account.</p>
+        <button onclick="next(2)">Check Balance</button>
+    </div>
+
+    <div id="step2" class="step">
+        <h2>Checking Database...</h2>
+        <p>Searching for: <b>Unpaid Debts</b></p>
+        <p>Searching for: <b>Pending Transactions</b></p>
+        <button onclick="next(3)">View Results</button>
+    </div>
+
+    <div id="step3" class="step">
+        <h2>Found it! 📂</h2>
+        <p>You have a pending debt that needs to be cleared immediately.</p>
+        <div class="debt-box">
+            ITEM: Warm Hugs<br>
+            QUANTITY: 3
+        </div>
+        <p><b>Creditor:</b> Isaac 😎</p>
+        <button onclick="next(4)">How do I pay?</button>
+    </div>
+
+    <div id="step4" class="step">
+        <h2>Payment Terms 📜</h2>
+        <p>1. Payments must be made in person.</p>
+        <p>2. No interest, just 3 solid hugs.</p>
+        <p>3. Deadline: Next time we see! 😉</p>
+        <button onclick="alert('Transaction Confirmed. Isaac is waiting! ❤️')">I Agree to Terms</button>
+        <button id="no-btn" onmouseover="moveButton()" style="background: #ccc; width: auto; margin-top: 10px;">I won't pay</button>
+    </div>
+</div>
+
+<script>
+    function next(num) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('step' + num).classList.add('active');
+    }
+
+    function moveButton() {
+        const btn = document.getElementById('no-btn');
+        btn.style.position = 'fixed';
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        btn.style.left = x + 'px';
+        btn.style.top = y + 'px';
+    }
+</script>
+
+</body>
+</html>
+
